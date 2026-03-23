@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Run a Profitable Branch — ICONIX Waterworks</title>
+<meta property="og:title" content="How to Run a Profitable Branch — ICONIX Waterworks">
+<meta property="og:description" content="Branch Manager & Account Manager Training Program">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:#0F1923;color:#EEF2F6;font-family:'Segoe UI',Arial,sans-serif;}
+  input::placeholder{color:#5A7088;}
+  ::-webkit-scrollbar{width:6px;}
+  ::-webkit-scrollbar-track{background:#0F1923;}
+  ::-webkit-scrollbar-thumb{background:#2C4A6E;border-radius:3px;}
+  #loading{position:fixed;inset:0;background:#0F1923;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;z-index:9999;}
+  #loading-title{font-size:24px;font-weight:900;color:#F5A623;letter-spacing:2px;}
+  #loading-sub{font-size:13px;color:#5A7088;}
+  .dot{display:inline-block;width:8px;height:8px;background:#F5A623;border-radius:50%;margin:0 3px;animation:bounce 1.2s infinite;}
+  .dot:nth-child(2){animation-delay:0.2s;}.dot:nth-child(3){animation-delay:0.4s;}
+  @keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}}
+</style>
+</head>
+<body>
+<div id="loading">
+  <div id="loading-title">ICONIX PROFITABLE BRANCH</div>
+  <div><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+  <div id="loading-sub">Loading course...</div>
+</div>
+<div id="root"></div>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js" crossorigin></script>
+<script>window.addEventListener('load',function(){var l=document.getElementById('loading');if(l)l.style.display='none';});</script>
+<script type="text/babel">
+const {useState,useCallback,useRef}=React;
+const C={bg:"#0F1923",card:"#162230",cardBorder:"#1E3245",amber:"#F5A623",amberGlow:"rgba(245,166,35,0.12)",blue:"#2E86DE",green:"#27AE60",red:"#E74C3C",white:"#EEF2F6",text:"#A8BBCC",dim:"#5A7088",am:"#2E86DE",amSoft:"rgba(46,134,222,0.12)",bm:"#F5A623",bmSoft:"rgba(245,166,35,0.12)"};
+
+const MODULES=[
+  {id:1,part:1,icon:"💰",title:"Payroll — People Cost",tagline:"Are we making enough money for how many people we have?",
+   sections:[
+    {role:"am",points:[{bold:"Bring in work at healthy margins.",text:" Every job you quote sets the ceiling for what the branch earns. Low-margin wins feel good in the moment but bleed the branch slowly. Before you quote, know your cost floor."},{bold:"Clear communication = fewer mistakes.",text:" When you give the team unclear or changing information, they spend time fixing errors instead of serving the next customer. Every rework cycle costs labour. Missed details on a project — wrong specs, wrong quantities, wrong site — ripple through the warehouse and drive up cost."}],badHabits:["Relying on the team to clean up your mistakes — that's payroll you're burning without billing for it.","Constant changes and rush jobs — they push the whole team into overtime problem-solving mode.","Offering free freight and low-margin add-ons to close deals — you've just made someone else pay for your commission."]},
+    {role:"bm",points:[{bold:"Right-size the team.",text:" Payroll is your biggest cost. You can't carry extra weight when sales are slow, and you can't wait until burnout to add help when you're growing. You may not always be able to remove someone — so focus on what you can control: spread the workload fairly, set clear expectations for performance, address underperformance early and directly, and raise the standard so the whole team carries their weight."},{bold:"Put people in the right roles.",text:" A strong counter person doing deliveries is wasted. A weak ISR in a key role is a risk. Match skills to the work. Put your strongest people where the impact is highest, and make sure every role is set up to succeed."},{bold:"Fix messy processes.",text:" Slow, repeated, error-prone workflows eat payroll silently. One afternoon fixing a picking process can save hours every week."},{bold:"Deal with weak performers.",text:" One underperformer makes your best people carry extra load — and eventually they leave. Avoiding hard conversations is not kindness. It's a slow tax on your whole team."}],badHabits:["Not tracking output per person — you can't manage what you don't measure.","Letting poor performers linger because conversations are uncomfortable.","No training, benchmarks, or clear expectations — people can't succeed at a game where they don't know the rules."]},
+    {role:"together",points:[{bold:"AM brings in clean, profitable work.",text:" BM ensures the team has the right people and processes to handle it well."},{bold:"When this breaks:",text:" The team gets overwhelmed, costs go up, morale drops, and profit disappears. The AM thinks operations is the problem. The BM thinks sales is the problem. Both are right, and both need to fix their side."}],badHabits:[]},
+   ],
+   quiz:[
+    {q:"Your top warehouse rep spent most of Tuesday re-picking an order because the AM sent the wrong product codes on a municipal watermain job. The job still shipped late and the customer called to complain. Where does this cost actually show up?",options:["As overtime and lost productivity in payroll, even though the AM's margin report looks fine","It's just a one-off mistake — no real cost","Only as a freight cost for the second delivery","As a customer service issue, not a financial one"],correct:0,explanation:"This is one of the most common hidden payroll leaks in a branch. The AM closes the job and moves on — but the warehouse rep's time, the late shipment, and the customer call all hit the branch's labour cost. Clean order info from the AM is free. Rework isn't."},
+    {q:"Your warehouse team says they're slammed every day. But when you look at the order count, volume hasn't changed in three months. What's the most likely problem and what should the BM do?",options:["Trust the team — if they feel busy, they are busy","Hire another warehouse rep to relieve the pressure","Ask the AM to slow down incoming orders until things settle","Dig into how the work is flowing — the issue is likely uneven workload, unclear roles, or inefficient processes, not actual volume"],correct:3,explanation:"When a team feels buried but the numbers haven't changed, the problem is usually how the work is organized — not how much there is. Someone is carrying more than their share, steps are being repeated, or roles aren't clear. A BM who digs into the workflow instead of just adding headcount or accepting the chaos will find the fix faster and build a stronger team in the process."},
+    {q:"An AM keeps giving customers verbal commitments on delivery times without checking with the Branch Manager and Ops staff. The team ends up scrambling on three jobs at once every Friday afternoon. What's the right fix?",options:["Hire another warehouse rep to handle the Friday rush","The BM takes over all delivery scheduling","The AM confirms delivery commitments with the BM and Ops staff before promising anything to the customer","Accept it — construction customers always want things fast"],correct:2,explanation:"The Friday scramble isn't a capacity problem — it's a communication problem. When AMs make commitments without checking with the BM and Ops staff first, the branch pays in stress and mistakes. One quick check-in before confirming a delivery time costs nothing and saves everyone a chaotic afternoon."},
+   ]},
+  {id:2,part:1,icon:"📦",title:"Inventory — What We Stock",tagline:"Every item on the shelf is cash sitting there.",
+   sections:[
+    {role:"am",points:[{bold:"Listen to your customers about what they need.",text:" Conversations at the job site or counter tell you where you're losing business because you didn't have the right product. Feed that information back to the BM — it's how the branch stocks smarter."},{bold:"Help move slow or old stock.",text:" You have customer relationships. Use them. When the BM flags something that's been sitting, get it in front of customers before it gets written off."},{bold:"Quote from existing inventory first.",text:" Before you request a special order, check what's already on the shelf. Sell what you have before buying more."},{bold:"Communicate project timelines.",text:" If you know a customer is buying 500 fittings in 6 weeks, tell the BM now — not the day before. Good forecasting prevents panic buying and unnecessary overstock."}],badHabits:["'The customer might need it someday' — that's how dead stock is born.","Bringing in non-stock items and letting them quietly become stock.","Ignoring slow-moving inventory because it's not your problem."]},
+    {role:"bm",points:[{bold:"Control what gets stocked and how much.",text:" Not every product a customer mentions belongs on your shelf. Evaluate velocity, margin, and local demand before you commit shelf space and cash."},{bold:"Watch your reorder points.",text:" Reordering too early piles up cash. Reordering too late loses the sale. Get the trigger points right and review them regularly."},{bold:"Clear dead stock actively.",text:" Dead stock doesn't fix itself. Set a threshold — anything not moving in 90 days gets a plan: return to vendor, transfer to another branch, price to sell."},{bold:"Work with other branches.",text:" Your slow-mover might be another branch's fast-mover. Before you discount to move it, make a call."}],badHabits:["Overbuying to get a volume price break — the discount isn't worth the carrying cost if it sits for 6 months.","Not reviewing dead stock reports regularly.","Letting AMs add products to the stock list without evaluating demand."]},
+    {role:"together",points:[{bold:"AM tells the BM what's coming.",text:" BM decides what to stock and how much. This loop only works if both sides communicate consistently."},{bold:"When this breaks:",text:" Cash gets locked in shelves, fill rates drop because the wrong things are stocked, and the branch runs tight on cash when a big opportunity shows up."}],badHabits:[]},
+   ],
+   quiz:[
+    {q:"An AM brings in 12 non-stock valves for a customer without a confirmed spec, no PO in hand, and no CFS approval. The customer ends up using a different valve on the job. Six months later all 12 are still on the shelf. What went wrong?",options:["The branch should have asked the question","The BM should have refused the order at receiving","The customer changed their mind, which is out of the AM's control","The AM committed branch cash without the three things that protect against this — confirmed specs, a PO, and CFS approval. Any one of those steps would have caught the problem before the order was placed."],correct:3,explanation:"Bringing in non-stock product without confirmed specs, a PO, and CFS approval is how dead stock gets created. Each of those steps exists for a reason — specs confirm the right product, a PO confirms the customer is committed, and CFS approval ensures the branch signs off before cash goes out. Skip any one of them and the risk lands on the branch shelf."},
+    {q:"The BM pulls up the slow-moving report and flags a quantity of hydrants that haven't moved in months. A vendor just quoted the same hydrant to a customer at a lower price than what's on the shelf. What's the right move?",options:["Leave the price as is — discounting sets a bad precedent","Return them all to the vendor immediately","The BM and AM need to work together — review the pricing, determine if a price adjustment is needed to move the stock, and have the AM get them in front of any upcoming municipal or contractor opportunities before they sit longer","Order more at the lower vendor price to average down the cost"],correct:2,explanation:"Slow-moving stock at an uncompetitive price is a double problem — it won't sell on its own and it's sitting above market value. The BM and AM need to act together: correct the price if needed, and get the AM actively positioning the hydrants with customers who have upcoming work. Every month they sit, the carrying cost grows and the write-off risk increases."},
+    {q:"A BM notices inventory turns at the branch have been declining for the past two months. Product is moving slower but purchasing hasn't changed. What should the BM do?",options:["Dig into it now — review what's sitting, talk to the AM about what's coming in the pipeline, and adjust purchasing before the problem compounds into a cash flow issue","Wait another month to see if it corrects itself","Push the AM to close more deals to move the stock faster","Run a branch-wide discount to clear everything out"],correct:0,explanation:"Declining turns are an early warning sign — cash is starting to get trapped on the shelf. The longer a BM waits, the worse the position gets. The right move is to get ahead of it: identify what's slowing down, understand if demand has shifted, loop in the AM on what's coming, and tighten up purchasing until turns stabilize. Waiting a month to confirm what the numbers are already telling you is a month of avoidable cost."},
+   ]},
+  {id:3,part:1,icon:"🚛",title:"Freight — Deliveries & Hidden Costs",tagline:"Bad delivery decisions quietly kill margin.",
+   sections:[
+    {role:"am",points:[{bold:"Ask customers for site timelines upfront.",text:" 'When do you need this and in what sequence?' is one of the most profitable questions an AM can ask. It lets the branch plan deliveries efficiently instead of reacting to day-of calls."},{bold:"Set proper expectations.",text:" If a customer says 'I need it today' every time, you're training them that urgency is always available for free. That's on the AM to correct — not the branch to absorb."},{bold:"Stop giving away free freight.",text:" Every 'I'll just throw in free delivery' is a cost the branch pays that doesn't show up in the AM's margin report. Freight has a real dollar cost. Give it away deliberately and rarely — not habitually."}],badHabits:["'Just send it now' — multiple same-day partial deliveries on one job site is one of the fastest ways to lose margin.","Offering free delivery as a default negotiation tool.","Last-minute rushes because customer timelines were never asked or documented."]},
+    {role:"bm",points:[{bold:"Plan delivery routes and schedules.",text:" A full truck on an efficient route costs the same as a half-full truck going across town twice. Route density and load consolidation are direct margin drivers."},{bold:"Charge for freight when it's warranted.",text:" Small orders, rush deliveries, and remote sites should carry a freight charge. This isn't punishing the customer — it's pricing accurately."},{bold:"Hold warehouse reps to accuracy.",text:" A wrong pick that goes out on a truck costs the return trip, the restock, and the second delivery. Accuracy in the warehouse is a freight cost control."}],badHabits:["Sending trucks without checking load efficiency.","Not training warehouse staff on pick accuracy and its downstream cost.","Absorbing freight costs to keep the peace rather than building proper pricing habits."]},
+    {role:"together",points:[{bold:"AM manages customer expectations on timing.",text:" BM plans efficient delivery around confirmed schedules. When the AM knows the site sequence, the BM can route a truck that hits three stops instead of one."},{bold:"When this breaks:",text:" Too many trips, high labour cost, margin disappears on otherwise profitable jobs. A 28% gross margin job can become a 19% job just from unplanned freight."}],badHabits:[]},
+   ],
+   quiz:[
+    {q:"A contractor calls at 2pm asking for a partial pipe delivery. It's the third separate trip to the same site this week. Each trip costs the branch approximately $120 in driver time, fuel and truck cost. The AM says 'just send it — he's a good customer.' What should actually happen?",options:["Send it — good customer relationships always come first","The BM should refuse the delivery","Hire a second driver to handle same-day requests","The AM should call the contractor, find out what else is coming this week, and consolidate into one final trip — then charge freight if it's below the free delivery threshold"],correct:3,explanation:"Three trips to the same site in one week at $120 each is $360 in delivery cost — before you've looked at the margin on the order. The AM's job is to ask the contractor for a site schedule upfront, not react to every call. One phone call at the start of the week could have made it one trip and saved the branch real money."},
+    {q:"An AM consistently offers free delivery on orders under $500 to avoid pushback from customers. The BM sees the delivery cost line creeping up month over month but hasn't said anything. Who is responsible for fixing this?",options:["Only the AM — they're making the promises","Only the BM — they control the trucks","Both — the AM needs to stop offering free freight as a default, and the BM needs to set a clear policy and hold the AM to it","Neither — freight is just a cost of doing business in distribution"],correct:2,explanation:"This one takes both people to fix. The AM created the habit, but the BM allowed it by not setting a clear minimum order threshold for free delivery and not following up when the cost line moved. When both let it slide, the branch pays. Policy plus enforcement is what stops the leak."},
+    {q:"A warehouse rep picks the wrong size of Victaulic coupling on a job going to a live construction site. The driver delivers it, the foreman rejects it on site, and it needs to come back and be redelivered correctly. What's the true cost of this mistake?",options:["Just the cost of the correct product","Two full driver trips, warehouse labour to restock and re-pick, site downtime for the contractor, and a damaged relationship","The return freight charge from the customer","One trip since the driver was already on the road"],correct:1,explanation:"Pick errors don't just cost the second delivery — they cost the first one too, plus re-pick time, restocking, and the relationship hit with the contractor who had a crew standing around. Warehouse accuracy isn't just a quality issue. Every wrong pick is a freight and labour cost that shows up on the branch's bottom line."},
+   ]},
+  {id:4,part:2,icon:"🎯",title:"Are We On Budget?",tagline:"No surprises at month end — adjust early, not late.",
+   sections:[
+    {role:"am",points:[{bold:"Know your number.",text:" Your revenue and margin target for the month isn't just a number on a spreadsheet — it's your contract with the branch. Know it. Track it weekly. Not at month end."},{bold:"Focus on margin, not just volume.",text:" A $200,000 month at 18% margin makes less money than a $160,000 month at 28%. Chasing revenue without watching margin is one of the most common ways AMs feel busy while the branch loses money."},{bold:"Flag problems early.",text:" If a big project is delayed, if a customer pulled back, if your pipeline is thin — tell the BM now. Early warnings allow adjustments. Month-end surprises don't."}],badHabits:[]},
+    {role:"bm",points:[{bold:"Review numbers weekly, not monthly.",text:" By the time you see a monthly miss, it's already too late to fix it. Weekly check-ins on revenue pace, margin, and cost give you time to act."},{bold:"Adjust early.",text:" If sales are slow, pull back on discretionary spending before the month forces you to. If a cost line is creeping up, deal with it before it compounds."},{bold:"Make budget conversations normal.",text:" Weekly or bi-weekly budget reviews with AMs shouldn't feel like a performance review. They should feel like a scoreboard check-in. The goal is awareness, not blame."}],badHabits:[]},
+    {role:"together",points:[{bold:"No surprises.",text:" Both BM and AM should know where the branch stands at any point in the month — not just on the last day. Shared visibility means shared accountability and faster course corrections."}],badHabits:[]},
+   ],
+   quiz:[
+    {q:"It's the 18th of the month. The AM is sitting at 62% of their revenue target and has two quotes outstanding that could close — but neither is confirmed. The AM says nothing and hopes they both land before month end. What's the problem with this?",options:["Nothing — quotes closing late in the month is normal","The BM has no visibility to adjust costs or pipeline expectations until it's too late — silence is a miss, not a plan","The BM should be asking the AM if there are any open quotes or projects he can help push across the line","The AM should just discount the quotes to guarantee a close"],correct:2,explanation:"By the 18th the BM should already be in the conversation — asking the AM what's open, what's closeable, and where they can help. A BM who waits for the AM to raise the flag is managing from behind. Getting in front of it together, with 10 days to go, is when you can still do something about it."},
+    {q:"Your branch has been tracking revenue weekly and you notice you're running 18% ahead of last year but your EBITDA is flat. What's the most likely reason?",options:["The accounting team made an error","You need to hire more staff to handle the extra volume","Seasonal patterns are masking the real numbers","Costs have grown at the same pace as revenue — more volume isn't creating more profit if expenses scale with it"],correct:3,explanation:"Revenue growing while profit stays flat is a warning sign, not a success story. It means costs — payroll, freight, inventory carrying costs — are eating the extra volume. More sales that don't generate more margin just means you're working harder for the same result. This is exactly why the BM needs to watch the full P&L weekly, not just the revenue line."},
+   ]},
+  {id:5,part:2,icon:"📈",title:"Are We Growing the Right Customers?",tagline:"Chase the opportunity — not just the customer.",
+   sections:[
+    {role:"am",points:[{bold:"Don't just protect your top 10.",text:" Focusing all your energy on your biggest existing accounts feels safe — but it's a ceiling, not a growth strategy. Your top 10 already buy from you. The opportunity is in the accounts buying from you and two competitors."},{bold:"Push ICONIX proprietary products.",text:" HDPE, EP Chambers, Deeproot, Kubota, Victaulic — these are products where ICONIX has a story to tell. If you're not actively offering them, you're leaving margin and differentiation on the table. These conversations also build stickiness — a customer who buys HDPE from you is harder to lose to a price competitor on other products."},{bold:"Chase the opportunity, not just the relationship.",text:" A loyal customer with a $30,000 project this quarter is less valuable than a new customer with a $300,000 project. Know where the work is going and get in front of it."}],badHabits:[]},
+    {role:"bm",points:[{bold:"Don't let the branch rely on one AM's book of business.",text:" If 60% of your revenue runs through one person's relationships, you have a concentration risk — and that person knows it. Develop the ISR team to carry more of the load."},{bold:"Actively support new customer development.",text:" Ask AMs and ISRs what new opportunities they're working. Removing obstacles — fast quotes, sample stock, credit support — is how the BM accelerates new customer wins."},{bold:"Protect time for growth conversations.",text:" Regular check-ins with the AM about pipeline and new prospects should be part of the weekly rhythm, not an occasional discussion."}],badHabits:[]},
+    {role:"together",points:[{bold:"More time on the best opportunities.",text:" The BM and AM together should be able to name the top 5 growth opportunities in the territory right now — not just the top 5 existing accounts. If you can't name them, you're not hunting. You're just farming."}],badHabits:[]},
+   ],
+   quiz:[
+    {q:"An AM has five accounts that each do $200K+ per year with the branch. They spend almost all their time managing those five relationships and are hitting their revenue number. The BM is happy. What's the hidden problem?",options:["There isn't one — hitting the number is the goal","The AM should be looking for bigger accounts only","The branch is fully exposed if even one of those accounts leaves, and there's no pipeline of new business being built","The BM should be the one prospecting for new accounts"],correct:2,explanation:"Five accounts at $200K each sounds stable — until one moves, gets acquired, or finds a better price elsewhere. A branch that isn't constantly adding new relationships is slowly shrinking its safety net. Hitting the number this month doesn't mean you're building a healthy business for next year."},
+    {q:"A contractor your AM has been chasing for two years finally calls asking for a quote on a large EP Chamber and HDPE package for a subdivision. Your AM quotes only the items the contractor asked for. What opportunity did the AM miss?",options:["Nothing — the customer asked for what they need","The AM should have checked with the BM before quoting","The AM should have discounted to guarantee the win","A chance to lead with ICONIX's market differential story, position the full package where applicable, and differentiate from whoever else is quoting"],correct:3,explanation:"When a contractor calls on a big project, that's not just a transaction — it's a relationship-building moment. Quoting only what was asked means you're competing as a commodity. Bringing ICONIX's proprietary product story to the conversation — EP Chambers, HDPE, Deeproot — gives you something competitors can't easily match on price alone."},
+   ]},
+  {id:6,part:2,icon:"👥",title:"Do We Have the Right People?",tagline:"One weak person slows down the whole team.",
+   sections:[
+    {role:"am",points:[{bold:"Own your part of ISR performance.",text:" If an ISR consistently drops the ball on your accounts — missed follow-ups, order errors, slow quotes — you need to flag it with the BM. Don't absorb it. Don't go around it indefinitely. Bring it to the surface."},{bold:"Be accountable for the information you give.",text:" ISRs can only do their job well if the AM gives them complete, accurate, timely information. If the ISR fails because they got incomplete specs from the AM, that's not an ISR problem."}],badHabits:[]},
+    {role:"bm",points:[{bold:"Develop your ISRs with clear expectations.",text:" KPIs, goalposts, regular feedback. Every ISR should know: what does success look like in my role this month? If they can't answer that, the BM hasn't defined it."},{bold:"Move weak performers.",text:" A weak ISR in the wrong role isn't necessarily a bad person — they may be misplaced. Before you manage someone out, make sure they're in the right seat. But if they're in the right seat and still underperforming after coaching and accountability, the decision needs to be made."},{bold:"Protect your star players.",text:" When your best people carry the slack for the weakest, they eventually burn out or leave. Losing a top performer because you kept a weak one too long is one of the most avoidable and expensive mistakes a BM makes."}],badHabits:[]},
+    {role:"together",points:[{bold:"Strong team = smoother operation.",text:" Weak team = your best people are constantly overloaded, mistakes are frequent, and customers feel the strain."},{bold:"The BM builds the team.",text:" The AM feeds it clean work and flags problems honestly. Both have to be willing to have difficult conversations."}],badHabits:[]},
+   ],
+   quiz:[
+    {q:"Your best ISR has been covering for a teammate who regularly misses deadlines and makes quote errors. Lately your top ISR seems disengaged and made an unusual mistake on a big quote. What's most likely happening and what should the BM do?",options:["The top ISR is burning out carrying someone else's load — the BM needs to address the underperforming ISR directly before losing the strong one","The top ISR needs more training","Both ISRs need a team meeting about standards","It's probably just a busy period — give it another month"],correct:0,explanation:"High performers absorb slack quietly — right up until they don't. By the time your best ISR is making mistakes, the situation has been building for a while. The real risk isn't losing the underperformer. It's losing the person who's been holding things together. The BM needs to act on the weak performer now, before the branch pays a much higher price."},
+    {q:"An AM gives an ISR a quote request for a water main project: 'It's for the Thompson job, they need pipe and fittings, get them a price.' No specs, no sizes, no timeline. The ISR sends a quote with the wrong diameter and the customer is frustrated. Who owns this?",options:["The ISR should have asked for clarification before quoting","The customer should have been more specific","The AM owns it — vague input produces bad output, and the AM is responsible for the quality of information they give the team","The BM should have a process to catch these gaps"],correct:2,explanation:"This is a case where accountability lands squarely with the AM. The ISR can only work with what they're given. 'Pipe and fittings' on a watermain project is not a brief — it's a starting point for a conversation. The AM's job is to get the specs, confirm the scope, and hand the ISR something they can actually quote accurately."},
+   ]},
+  {id:7,part:2,icon:"🔄",title:"Is Our Inventory Healthy?",tagline:"Inventory should move — not sit.",
+   sections:[
+    {role:"am",points:[{bold:"Sell what you have before buying more.",text:" Before you request a special order or add something to the stock list, check the shelf. Selling from existing inventory costs nothing extra. Ordering something you already have is a double-inventory problem waiting to happen."},{bold:"Help move old stock.",text:" You have the customer relationships. When the BM flags dead stock, get creative — bundle it with an active quote, offer it to a contractor on a project, or highlight it as a 'quick ship' option."},{bold:"Collaborate on project purchasing.",text:" Big projects need big inventory moves. Work with the BM and purchasing team to stage inventory correctly for project timelines — not all upfront, not all at the last minute."}],badHabits:[]},
+    {role:"bm",points:[{bold:"Review slow-moving items monthly.",text:" Set a 90-day rule: anything that hasn't moved in 90 days gets a plan. Not a hope — a plan. Return to vendor, transfer, price to move, or write off."},{bold:"Work with other branches.",text:" Before you take a discount hit, call the other BMs. Your slow-mover may be in short supply somewhere else. Inter-branch transfers save margin and build relationships."},{bold:"Watch your turns.",text:" Inventory turnover is a health check. If your turns are dropping, cash is getting trapped. If they're rising, the branch is getting leaner and more efficient."}],badHabits:[]},
+    {role:"together",points:[{bold:"Faster turns, less waste.",text:" When the AM uses existing inventory first and feeds the BM real demand intel, the BM can stock smarter. The result is a branch that runs leaner, frees up cash, and rarely has a shelf full of things nobody's buying."}],badHabits:[]},
+   ],
+   quiz:[
+    {q:"An AM is quoting a road rehabilitation project that needs 200 units of a 6\" DR11 HDPE fitting. The branch has 80 units in stock already. The AM requests 200 units be ordered to have enough. What should happen instead?",options:["Order the 200 — better to have too much than run short on a live project","Send the quote without telling the BM about the stock question","Order 300 to get a volume break on the price","Quote using the 80 in stock first, confirm the project timeline with the contractor, then order only what's needed to fill the gap based on a real schedule"],correct:3,explanation:"The 80 units already on the shelf are cash that's already been spent. Ordering 200 on top of them without using what you have first creates an overstock position on a specialty item. The right move: sell the 80 first, understand the project staging, and order the balance to arrive when it's actually needed. This is how you keep inventory lean and cash flowing."},
+    {q:"Your BM runs the inventory report and finds 60 units of a 2\" brass ball valve that haven't moved in 7 months. The vendor offers a 12% discount if you buy 40 more to round out a full pallet. What's the right call?",options:["Decline the offer and focus on moving the existing 60 first — a discount on product that doesn't sell is still a loss","Take the deal — 12% off is hard to pass up","Ask the AM if any customers might need them before deciding","Return all 60 to the vendor and don't reorder"],correct:0,explanation:"A discount on a slow-mover feels like a win — but you're being offered 12% off something that's already sitting. Buying 40 more means you now have 100 units of a valve with no demonstrated demand. The carrying cost, space, and tied-up cash will cost more than the 12% savings. Move what you have first. Then decide if there's real demand."},
+   ]},
+  {id:8,part:2,icon:"⚖️",title:"Are Our Costs in Line With Sales?",tagline:"As sales move, costs must move with them.",
+   sections:[
+    {role:"am",points:[{bold:"Bring in profitable sales — not just revenue.",text:" A busy AM who generates low-margin sales actually costs the branch money by consuming people, inventory, and delivery capacity that could serve higher-margin work."},{bold:"Spend your entertainment budget where it creates return.",text:" A lunch or a round of golf with a decision-maker who controls $500,000 in project spend is a real investment. The same spend on someone who was never going to buy anyway is just an expense. ROI applies to your relationships too."},{bold:"Think about cost-to-serve.",text:" Some accounts require enormous service — constant calls, complex quotes, small orders, frequent changes. That service has a cost. If the margin doesn't cover it, the account is net-negative to the branch."}],badHabits:[]},
+    {role:"bm",points:[{bold:"Adjust staffing and expenses when sales shift.",text:" If sales slow, expenses need to follow. Carrying a full cost structure through a slow period burns through cash fast. If sales grow, ensure investment in capacity is deliberate — not reactive."},{bold:"Control discretionary spending.",text:" Office supplies, maintenance, overtime, entertainment — these categories tend to drift upward without anyone noticing. A monthly line-item review keeps them from quietly compounding."},{bold:"Know your cost per dollar of sales.",text:" If your operating expense ratio (total costs as a percentage of revenue) is creeping up, your margin is being squeezed even if sales are flat. This ratio is a dashboard for branch health."}],badHabits:[]},
+    {role:"together",points:[{bold:"Healthy profit requires both sides.",text:" The AM can't generate margin the BM overspends away. The BM can't cut costs low enough to compensate for poor margin from the AM. These variables work together — which means both people have to watch both sides of the equation."}],badHabits:[]},
+   ],
+   quiz:[
+    {q:"An AM closes a $90,000 pipe order at 17% margin to hit their monthly number. It requires two custom deliveries, extra warehouse prep, and the customer is on 60-day terms. The AM is proud of the win. Should the BM be?",options:["Yes — $90K in revenue is always a good thing","Yes — volume always helps cover fixed costs","Not necessarily — 17% margin on a high-service account with extended terms may cost more to serve than it earns, and it consumed capacity that could have served better-margin work","Only if the customer reorders regularly"],correct:2,explanation:"This is the difference between revenue and profit. A $90K order at 17% gross margin generates $15,300 in gross profit. Subtract two deliveries, warehouse prep time, and the cost of carrying an AR balance for 60 days — and the real contribution to the branch might be a few thousand dollars. Chasing volume at thin margins while burning capacity is one of the most common ways a busy branch stays unprofitable."},
+    {q:"An AM takes a municipal engineer out for lunch every month — about $150 each time. The engineer doesn't make purchasing decisions but is friendly and appreciates the gesture. The AM's entertainment budget is $400/month. Is this a good use of the budget?",options:["Yes — relationships at every level matter in this industry","Yes — the engineer might get promoted someday","Only if the lunches are under $100","Probably not — $150/month on someone who doesn't influence buying decisions is a low-ROI habit; that budget is better spent on decision-makers who control real project spend"],correct:3,explanation:"Entertainment budgets exist to open doors and deepen relationships that generate revenue. Spending $1,800/year on someone who can't say yes to a purchase is the wrong investment — even if they're a good person. Think about who controls the next $500,000 in project spend in your territory and get in front of them instead."},
+   ]},
+];
+
+function RoleBadge({role}){
+  if(role==="am")return <div style={{display:"inline-flex",alignItems:"center",gap:6,background:C.amSoft,border:`1px solid ${C.am}`,borderRadius:4,padding:"4px 10px",marginBottom:12}}><span style={{color:C.am,fontSize:14}}>👤</span><span style={{color:C.am,fontSize:11,fontWeight:700,letterSpacing:2,textTransform:"uppercase"}}>Account Manager</span></div>;
+  if(role==="bm")return <div style={{display:"inline-flex",alignItems:"center",gap:6,background:C.bmSoft,border:`1px solid ${C.bm}`,borderRadius:4,padding:"4px 10px",marginBottom:12}}><span style={{color:C.bm,fontSize:14}}>🧠</span><span style={{color:C.bm,fontSize:11,fontWeight:700,letterSpacing:2,textTransform:"uppercase"}}>Branch Manager</span></div>;
+  return <div style={{display:"inline-flex",alignItems:"center",gap:6,background:"rgba(39,174,96,0.1)",border:`1px solid ${C.green}`,borderRadius:4,padding:"4px 10px",marginBottom:12}}><span style={{color:C.green,fontSize:14}}>🤝</span><span style={{color:C.green,fontSize:11,fontWeight:700,letterSpacing:2,textTransform:"uppercase"}}>Working Together</span></div>;
+}
+
+function QuizBlock({questions,moduleId,onPass,onResult}){
+  const [answers,setAnswers]=useState({});
+  const [submitted,setSubmitted]=useState(false);
+  const [score,setScore]=useState(0);
+  const [aiFeedback,setAiFeedback]=useState("");
+  const [loadingAI,setLoadingAI]=useState(false);
+  const scoreRef=useRef(null);
+  const total=questions.length;
+  const submit=useCallback(async()=>{
+    if(Object.keys(answers).length<total){alert("Please answer all questions first.");return;}
+    let s=0;questions.forEach((q,i)=>{if(answers[i]===q.correct)s++;});
+    setScore(s);setSubmitted(true);onPass();
+    setTimeout(()=>{if(scoreRef.current)scoreRef.current.scrollIntoView({behavior:"smooth",block:"nearest"});},80);
+    setLoadingAI(true);
+    const wrong=questions.filter((q,i)=>answers[i]!==q.correct).map(q=>`Q: "${q.q}" — Your answer: "${q.options[answers[questions.indexOf(q)]]}" — Correct: "${q.options[q.correct]}"`);
+    const pct=Math.round((s/total)*100);
+    const mod=MODULES.find(m=>m.id===moduleId);
+    const prompt=`You are a mentor coaching someone who is both a Branch Manager and Account Manager at ICONIX Waterworks — a civil construction distribution company. They have 18+ years of hands-on experience starting from the warehouse, no formal education, but a strong improvement mindset. They just completed a quiz on the module about "${mod?.title}".\n\nScore: ${pct}% (${s}/${total}).\n${wrong.length>0?"Missed:\n"+wrong.join("\n"):"All correct!"}\n\nGive them: (1) 2-sentence honest, direct assessment. (2) For each wrong answer: a concrete example from waterworks distribution (pipe, fittings, valves, HDPE, deliveries to job sites) connecting the concept to their daily work. (3) One action they can take THIS WEEK in their branch. Max 180 words. No corporate language. Speak like a direct, experienced mentor who respects their background.`;
+    try{
+      const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:1000,messages:[{role:"user",content:prompt}]})});
+      const data=await res.json();
+      const text=data.content?.filter(c=>c.type==="text").map(c=>c.text).join("")||"";
+      setAiFeedback(text);if(onResult)onResult({moduleId,score:s,total,pct,feedback:text});
+    }catch{
+      const fb=`You scored ${pct}%. ${wrong.length>0?"Review the explanations above — they connect directly to how your branch operates.":"Strong result. Apply one concept from this module in your branch this week."}`;
+      setAiFeedback(fb);if(onResult)onResult({moduleId,score:s,total,pct,feedback:fb});
+    }
+    setLoadingAI(false);
+  },[answers,total,questions,moduleId,onPass,onResult]);
+  return(
+    <div style={{marginTop:28,background:"#0D1720",border:`1px solid ${C.cardBorder}`,borderRadius:10,padding:24}}>
+      <div style={{fontSize:13,fontWeight:800,letterSpacing:3,textTransform:"uppercase",color:C.amber,marginBottom:4}}>Knowledge Check</div>
+      <p style={{fontSize:13,color:C.dim,marginBottom:20}}>Answer all questions then submit for feedback.</p>
+      {questions.map((q,qi)=>(
+        <div key={qi} style={{marginBottom:18,background:C.card,borderRadius:8,padding:"18px 20px",border:`1px solid ${C.cardBorder}`}}>
+          <div style={{fontSize:14,fontWeight:600,color:C.white,marginBottom:12,lineHeight:1.5}}><span style={{color:C.amber,marginRight:8,fontWeight:800}}>{qi+1}.</span>{q.q}</div>
+          {q.options.map((opt,oi)=>{
+            let bg="#111C27",border=`1px solid ${C.cardBorder}`,color=C.text;
+            if(submitted){if(oi===q.correct){bg="rgba(39,174,96,0.12)";border=`1px solid ${C.green}`;color=C.white;}else if(oi===answers[qi]&&answers[qi]!==q.correct){bg="rgba(231,76,60,0.12)";border=`1px solid ${C.red}`;color="#ff8070";}}
+            else if(answers[qi]===oi){bg="rgba(245,166,35,0.1)";border=`1px solid ${C.amber}`;color=C.white;}
+            return(<div key={oi} onClick={()=>!submitted&&setAnswers(p=>({...p,[qi]:oi}))} style={{display:"flex",gap:10,padding:"10px 12px",background:bg,border,borderRadius:6,cursor:submitted?"default":"pointer",fontSize:13,color,marginBottom:6,lineHeight:1.4}}><span style={{color:C.amber,fontWeight:700,minWidth:18}}>{String.fromCharCode(65+oi)}.</span><span>{opt}</span></div>);
+          })}
+          {submitted&&(<div style={{marginTop:10,padding:"10px 14px",borderRadius:6,fontSize:12,lineHeight:1.6,background:answers[qi]===q.correct?"rgba(39,174,96,0.07)":"rgba(231,76,60,0.07)",color:answers[qi]===q.correct?C.green:"#ff7060",borderLeft:`3px solid ${answers[qi]===q.correct?C.green:C.red}`}}>{answers[qi]===q.correct?"✓ Correct. ":"✗ Incorrect. "}{q.explanation}</div>)}
+        </div>
+      ))}
+      {!submitted&&(<div style={{display:"flex",alignItems:"center",gap:14,marginTop:8}}><button onClick={submit} style={{background:C.amber,color:"#0F1923",border:"none",cursor:"pointer",fontSize:13,fontWeight:800,letterSpacing:1,padding:"12px 28px",borderRadius:6}}>SUBMIT FOR FEEDBACK →</button><span style={{fontSize:12,color:C.dim}}>{Object.keys(answers).length}/{total} answered</span></div>)}
+      {submitted&&(<div ref={scoreRef} style={{marginTop:16,padding:18,borderRadius:8,border:`1px solid ${C.amber}`,background:C.amberGlow}}><div style={{fontSize:40,fontWeight:900,color:C.amber,lineHeight:1}}>{Math.round(score/total*100)}%</div><div style={{fontSize:13,color:C.text,marginTop:6}}><strong style={{color:C.white}}>✓ Submitted — </strong>{score} of {total} correct.</div></div>)}
+      {(loadingAI||aiFeedback)&&(<div style={{marginTop:14,padding:18,background:"#0A1018",borderRadius:8,border:`1px solid ${C.cardBorder}`}}><div style={{fontSize:11,fontWeight:700,letterSpacing:2,color:C.amber,marginBottom:10,textTransform:"uppercase"}}>🤖 Your Personal Feedback</div>{loadingAI?<div style={{color:C.dim,fontSize:13}}>Analyzing your answers...</div>:<div style={{fontSize:13,color:C.text,lineHeight:1.8,whiteSpace:"pre-wrap"}}>{aiFeedback}</div>}</div>)}
+    </div>
+  );
+}
+
+function App(){
+  const [screen,setScreen]=useState("splash");
+  const [completed,setCompleted]=useState({});
+  const [expandedModules,setExpandedModules]=useState(new Set());
+  const [quizResults,setQuizResults]=useState({});
+  const [studentName,setStudentName]=useState("");
+  const totalMods=MODULES.length,doneMods=Object.keys(completed).length,pct=Math.round((doneMods/totalMods)*100);
+  const part1=MODULES.filter(m=>m.part===1),part2=MODULES.filter(m=>m.part===2);
+  const toggleModule=(id)=>{setExpandedModules(prev=>{const next=new Set(prev);if(next.has(id))next.delete(id);else next.add(id);return next;});};
+
+  if(screen==="splash")return(
+    <div style={{minHeight:"100vh",background:C.bg,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",textAlign:"center",padding:"40px 20px"}}>
+      <div style={{background:C.amber,color:C.bg,fontSize:11,fontWeight:800,letterSpacing:3,textTransform:"uppercase",padding:"5px 16px",borderRadius:2,marginBottom:24}}>ICONIX Waterworks</div>
+      <div style={{fontSize:"clamp(38px,8vw,80px)",fontWeight:900,color:C.white,lineHeight:0.95,marginBottom:12}}>HOW TO RUN A<br/><span style={{color:C.amber}}>PROFITABLE BRANCH</span></div>
+      <div style={{fontSize:"clamp(13px,2vw,17px)",fontWeight:600,letterSpacing:3,textTransform:"uppercase",color:C.dim,marginBottom:28}}>For Branch Managers & Account Managers</div>
+      <p style={{maxWidth:520,fontSize:15,lineHeight:1.7,color:C.text,marginBottom:36}}>8 modules. ~20 minutes. Every section shows you what the BM controls, what the AM controls, and how both roles create stronger results together.</p>
+      <div style={{display:"flex",gap:20,justifyContent:"center",marginBottom:36,flexWrap:"wrap"}}>
+        {[["👤",C.am,C.amSoft,"Account Manager","Your role and how to strengthen it"],["🧠",C.bm,C.bmSoft,"Branch Manager","Your role and how to strengthen it"],["🤝",C.green,"rgba(39,174,96,0.1)","Working Together","How both roles create stronger results"]].map(([icon,color,bg,label,sub])=>(
+          <div key={label} style={{background:bg,border:`1px solid ${color}`,borderRadius:8,padding:"14px 24px",textAlign:"center"}}><div style={{fontSize:11,fontWeight:700,color,letterSpacing:2,textTransform:"uppercase",marginBottom:4}}>{icon} {label}</div><div style={{fontSize:12,color:C.text}}>{sub}</div></div>
+        ))}
+      </div>
+      <button onClick={()=>{setScreen("course");setExpandedModules(new Set());}} style={{background:C.amber,color:C.bg,border:"none",cursor:"pointer",fontSize:16,fontWeight:800,letterSpacing:1,padding:"16px 48px",borderRadius:6}}>START THE PROGRAM →</button>
+      <div style={{display:"flex",gap:36,marginTop:40,flexWrap:"wrap",justifyContent:"center"}}>
+        {[["3","Profit Drivers"],["5","Must-Get-Rights"],["8","Modules"],["~20","Minutes"]].map(([n,l])=>(<div key={l} style={{textAlign:"center"}}><div style={{fontSize:34,fontWeight:900,color:C.amber}}>{n}</div><div style={{fontSize:11,color:C.dim,fontWeight:700,letterSpacing:2,textTransform:"uppercase"}}>{l}</div></div>))}
+      </div>
+    </div>
+  );
+
+  if(screen==="final"){
+    const resultList=MODULES.map(m=>quizResults[m.id]||{moduleId:m.id,score:0,total:m.quiz.length,pct:0,feedback:""});
+    const totalQ=resultList.reduce((s,r)=>s+r.total,0),totalCorrect=resultList.reduce((s,r)=>s+r.score,0);
+    const overallPct=Math.round((totalCorrect/totalQ)*100);
+    const grade=overallPct>=90?"A":overallPct>=80?"B":overallPct>=70?"C":overallPct>=60?"D":"F";
+    const gradeColor=overallPct>=80?C.green:overallPct>=67?C.amber:C.red;
+    const dateStr=new Date().toLocaleDateString("en-CA",{year:"numeric",month:"long",day:"numeric"});
+    const generatePDF=async()=>{
+      if(!window.jspdf){await new Promise(resolve=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";s.onload=resolve;document.head.appendChild(s);});}
+      const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
+      const W=210,margin=18;let y=20;
+      const h2r=hex=>[parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)];
+      doc.setFillColor(15,25,35);doc.rect(0,0,W,297,"F");doc.setFillColor(22,34,48);doc.rect(0,0,W,52,"F");
+      doc.setFillColor(...h2r(C.amber));doc.rect(0,52,W,2,"F");
+      doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(...h2r(C.amber));doc.text("ICONIX WATERWORKS — TRAINING PROGRAM",W/2,14,{align:"center"});
+      doc.setFontSize(20);doc.setTextColor(...h2r(C.white));doc.text("HOW TO RUN A PROFITABLE BRANCH",W/2,26,{align:"center"});
+      doc.setFontSize(9);doc.setTextColor(...h2r(C.dim));doc.text("Branch Manager & Account Manager Program  ·  "+dateStr,W/2,34,{align:"center"});
+      if(studentName){doc.setFontSize(11);doc.setTextColor(...h2r(C.amber));doc.text("Completed by: "+studentName,W/2,44,{align:"center"});}
+      y=62;doc.setFillColor(22,34,48);doc.roundedRect(margin,y,W-margin*2,28,3,3,"F");doc.setDrawColor(...h2r(gradeColor));doc.setLineWidth(0.8);doc.roundedRect(margin,y,W-margin*2,28,3,3,"S");
+      doc.setFont("helvetica","bold");doc.setFontSize(22);doc.setTextColor(...h2r(gradeColor));doc.text(grade,margin+22,y+17,{align:"center"});
+      doc.setFontSize(9);doc.setTextColor(...h2r(C.dim));doc.text("OVERALL GRADE",margin+22,y+24,{align:"center"});
+      doc.setFillColor(...h2r(C.cardBorder));doc.rect(margin+44,y+5,0.4,18,"F");
+      doc.setFontSize(22);doc.setTextColor(...h2r(gradeColor));doc.text(overallPct+"%",W/2,y+17,{align:"center"});
+      doc.setFontSize(9);doc.setTextColor(...h2r(C.dim));doc.text("OVERALL SCORE",W/2,y+24,{align:"center"});
+      doc.setFillColor(...h2r(C.cardBorder));doc.rect(W-margin-44,y+5,0.4,18,"F");
+      doc.setFontSize(22);doc.setTextColor(...h2r(C.white));doc.text(totalCorrect+"/"+totalQ,W-margin-22,y+17,{align:"center"});
+      doc.setFontSize(9);doc.setTextColor(...h2r(C.dim));doc.text("QUESTIONS CORRECT",W-margin-22,y+24,{align:"center"});
+      y+=36;doc.setFont("helvetica","bold");doc.setFontSize(8);doc.setTextColor(...h2r(C.amber));doc.text("MODULE SCORES",margin,y);y+=5;
+      const colW=(W-margin*2-4)/2;
+      MODULES.forEach((m,i)=>{
+        const r=quizResults[m.id];const mp=r?r.pct:null;const col=mp===null?C.dim:mp>=80?C.green:mp>=67?C.amber:C.red;
+        const xOff=(i%2===0)?margin:margin+colW+4;if(i%2===0&&i>0)y+=14;
+        doc.setFillColor(22,34,48);doc.roundedRect(xOff,y,colW,12,2,2,"F");doc.setFillColor(...h2r(col));doc.rect(xOff,y,2.5,12,"F");
+        doc.setFont("helvetica","normal");doc.setFontSize(7);doc.setTextColor(...h2r(C.dim));doc.text("Module "+m.id,xOff+6,y+4.5);
+        doc.setFont("helvetica","bold");doc.setFontSize(8);doc.setTextColor(...h2r(C.white));doc.text(doc.splitTextToSize(m.title,colW-28)[0],xOff+6,y+9);
+        doc.setFontSize(11);doc.setTextColor(...h2r(col));doc.text(mp!==null?mp+"%":"—",xOff+colW-4,y+8.5,{align:"right"});
+        if(r){doc.setFillColor(...h2r(C.cardBorder));doc.roundedRect(xOff+6,y+10.2,colW-12,1,0.5,0.5,"F");doc.setFillColor(...h2r(col));doc.roundedRect(xOff+6,y+10.2,(colW-12)*mp/100,1,0.5,0.5,"F");}
+      });
+      y+=18;doc.setFont("helvetica","bold");doc.setFontSize(8);doc.setTextColor(...h2r(C.amber));doc.text("MENTOR FEEDBACK BY MODULE",margin,y);y+=5;
+      for(const m of MODULES){
+        const r=quizResults[m.id];if(!r||!r.feedback)continue;
+        const col=r.pct>=80?C.green:r.pct>=67?C.amber:C.red;
+        const lines=doc.splitTextToSize(r.feedback,W-margin*2-10);const boxH=lines.length*4+14;
+        if(y+boxH>280){doc.addPage();doc.setFillColor(15,25,35);doc.rect(0,0,W,297,"F");y=18;}
+        doc.setFillColor(22,34,48);doc.roundedRect(margin,y,W-margin*2,boxH,2,2,"F");doc.setFillColor(...h2r(col));doc.rect(margin,y,2.5,boxH,"F");
+        doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(...h2r(C.white));doc.text(m.title,margin+6,y+7);
+        doc.setFontSize(8);doc.setTextColor(...h2r(col));doc.text(r.pct+"%",W-margin-2,y+7,{align:"right"});
+        doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(...h2r(C.text));doc.text(lines,margin+6,y+13);y+=boxH+4;
+      }
+      if(y+44>280){doc.addPage();doc.setFillColor(15,25,35);doc.rect(0,0,W,297,"F");y=18;}
+      y+=2;doc.setFillColor(22,34,48);doc.roundedRect(margin,y,W-margin*2,44,3,3,"F");doc.setDrawColor(...h2r(C.amber));doc.setLineWidth(0.6);doc.roundedRect(margin,y,W-margin*2,44,3,3,"S");
+      doc.setFont("helvetica","bold");doc.setFontSize(8);doc.setTextColor(...h2r(C.amber));doc.text("FINAL TAKEAWAY",margin+6,y+7);
+      doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(...h2r(C.text));doc.text("Every problem in a branch comes back to:",margin+6,y+14);
+      [["Too many people for the work"],["Too much inventory for the demand"],["Too much cost to deliver the product"]].forEach(([t],i)=>{doc.setTextColor(...h2r(C.amber));doc.text("▸",margin+8,y+21+i*5.5);doc.setTextColor(...h2r(C.white));doc.text(t,margin+13,y+21+i*5.5);});
+
+      // KPI Section
+      y+=50;
+      if(y+10>280){doc.addPage();doc.setFillColor(15,25,35);doc.rect(0,0,W,297,"F");y=18;}
+      doc.setFont("helvetica","bold");doc.setFontSize(8);doc.setTextColor(...h2r(C.amber));doc.text("SUGGESTED KPIs — AM & BM TO WORK ON TOGETHER",margin,y);y+=4;
+
+      const kpiIntroLines=doc.splitTextToSize("Based on your results, here are some suggested starting points for your AM and BM to track together. These are ideas — not requirements. Use what makes sense for your branch right now.",W-margin*2);
+      doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(...h2r(C.text));doc.text(kpiIntroLines,margin,y+4);
+      y+=kpiIntroLines.length*4+8;
+
+      const kpis=[
+        {label:"PAYROLL",freq:"Quarterly",detail:"Review team workload fairness, training needs, and individual performance together. Is everyone carrying their weight? Is anyone carrying too much?"},
+        {label:"INVENTORY — SLOB REVIEW",freq:"Monthly",detail:"Review the slow-moving and obsolete inventory report together. What's sitting? What's the plan — return, transfer, promote, or write off?"},
+        {label:"FREIGHT",freq:"Monthly",detail:"Review the freight line on the branch P&L together. Is the cost trending up? Are delivery decisions being made with margin in mind?"},
+        {label:"BUDGET & FORECAST",freq:"Ongoing",detail:"Track forecast vs. actuals together. If you're off track, meet and build a pivot plan — don't wait until month end to react."},
+        {label:"TOP 10 CUSTOMERS",freq:"Monthly",detail:"Review your branch top 10 together. Are the right accounts growing? Are there risks? Who's buying less and why?"},
+        {label:"ENTERTAINMENT & COSTS",freq:"Monthly",detail:"Review entertainment spend on the P&L together. Is the spend going to decision-makers? Is it generating a return?"},
+      ];
+
+      for(const kpi of kpis){
+        const detailLines=doc.splitTextToSize(kpi.detail,W-margin*2-22);
+        const boxH=detailLines.length*4+16;
+        if(y+boxH>280){doc.addPage();doc.setFillColor(15,25,35);doc.rect(0,0,W,297,"F");y=18;}
+        doc.setFillColor(22,34,48);doc.roundedRect(margin,y,W-margin*2,boxH,2,2,"F");
+        doc.setFillColor(...h2r(C.amber));doc.rect(margin,y,2.5,boxH,"F");
+        doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(...h2r(C.white));
+        doc.text(kpi.label,margin+6,y+7);
+        doc.setFontSize(7);doc.setTextColor(...h2r(C.amber));
+        doc.text(kpi.freq,W-margin-2,y+7,{align:"right"});
+        doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(...h2r(C.text));
+        doc.text(detailLines,margin+6,y+13);
+        y+=boxH+4;
+      }
+
+      doc.setFont("helvetica","normal");doc.setFontSize(7);doc.setTextColor(...h2r(C.dim));doc.text("ICONIX Waterworks  ·  How to Run a Profitable Branch  ·  "+dateStr,W/2,292,{align:"center"});
+      doc.save("ICONIX-Profitable-Branch-Scorecard.pdf");
+    };
+    return(
+      <div style={{fontFamily:"'Segoe UI',Arial,sans-serif",background:C.bg,minHeight:"100vh",color:C.white}}>
+        <div style={{background:C.card,borderBottom:`3px solid ${C.amber}`,padding:"12px 24px",display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:10}}>
+          <div style={{fontWeight:900,fontSize:16}}>ICONIX <span style={{color:C.amber}}>PROFITABLE BRANCH</span></div>
+          <button onClick={()=>setScreen("course")} style={{background:"transparent",color:C.amber,border:`1px solid ${C.amber}`,cursor:"pointer",fontSize:12,fontWeight:700,padding:"8px 16px",borderRadius:4}}>← Back to Course</button>
+        </div>
+        <div style={{maxWidth:780,margin:"0 auto",padding:"32px 20px 60px"}}>
+          <div style={{textAlign:"center",marginBottom:36,paddingBottom:28,borderBottom:`2px solid ${C.cardBorder}`}}>
+            <div style={{fontSize:11,fontWeight:800,letterSpacing:4,color:C.amber,textTransform:"uppercase",marginBottom:10}}>ICONIX Waterworks — Training Program</div>
+            <div style={{fontSize:"clamp(28px,5vw,48px)",fontWeight:900,color:C.white,lineHeight:1,marginBottom:8}}>HOW TO RUN A<br/><span style={{color:C.amber}}>PROFITABLE BRANCH</span></div>
+            <div style={{fontSize:14,color:C.dim,marginBottom:20}}>Branch Manager & Account Manager Program · {dateStr}</div>
+            <div style={{marginBottom:16}}><input type="text" placeholder="Enter your name for the report..." value={studentName} onChange={e=>setStudentName(e.target.value)} style={{background:C.card,border:`1px solid ${C.cardBorder}`,color:C.white,fontSize:15,fontWeight:600,padding:"10px 18px",borderRadius:6,width:"100%",maxWidth:360,outline:"none",textAlign:"center"}}/></div>
+            {studentName&&<div style={{fontSize:18,fontWeight:700,color:C.white,marginBottom:4}}>Completed by: <span style={{color:C.amber}}>{studentName}</span></div>}
+            <div style={{display:"inline-flex",alignItems:"center",gap:24,background:C.card,border:`2px solid ${gradeColor}`,borderRadius:12,padding:"20px 36px",marginTop:16,flexWrap:"wrap",justifyContent:"center"}}>
+              <div style={{textAlign:"center"}}><div style={{fontSize:56,fontWeight:900,color:gradeColor,lineHeight:1}}>{grade}</div><div style={{fontSize:11,color:C.dim,letterSpacing:2,textTransform:"uppercase",marginTop:4}}>Overall Grade</div></div>
+              <div style={{width:1,height:60,background:C.cardBorder}}/>
+              <div style={{textAlign:"center"}}><div style={{fontSize:56,fontWeight:900,color:gradeColor,lineHeight:1}}>{overallPct}%</div><div style={{fontSize:11,color:C.dim,letterSpacing:2,textTransform:"uppercase",marginTop:4}}>Overall Score</div></div>
+              <div style={{width:1,height:60,background:C.cardBorder}}/>
+              <div style={{textAlign:"center"}}><div style={{fontSize:56,fontWeight:900,color:C.white,lineHeight:1}}>{totalCorrect}<span style={{fontSize:28,color:C.dim}}>/{totalQ}</span></div><div style={{fontSize:11,color:C.dim,letterSpacing:2,textTransform:"uppercase",marginTop:4}}>Questions Correct</div></div>
+            </div>
+          </div>
+          <div style={{marginBottom:36}}>
+            <div style={{fontSize:12,fontWeight:800,letterSpacing:3,color:C.amber,textTransform:"uppercase",marginBottom:16}}>Module Scores</div>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(340px,1fr))",gap:10}}>
+              {MODULES.map(m=>{const r=quizResults[m.id];const mp=r?r.pct:null;const color=mp===null?C.dim:mp>=80?C.green:mp>=67?C.amber:C.red;
+                return(<div key={m.id} style={{background:C.card,border:`1px solid ${C.cardBorder}`,borderLeft:`4px solid ${color}`,borderRadius:8,padding:"14px 16px",display:"flex",alignItems:"center",gap:14}}>
+                  <div style={{fontSize:22,minWidth:28}}>{m.icon}</div>
+                  <div style={{flex:1}}><div style={{fontSize:11,color:C.dim,marginBottom:2}}>Module {m.id}</div><div style={{fontSize:13,fontWeight:700,color:C.white,lineHeight:1.3}}>{m.title}</div>{r&&<div style={{marginTop:6,height:4,background:C.cardBorder,borderRadius:2,overflow:"hidden"}}><div style={{height:"100%",width:`${mp}%`,background:color,borderRadius:2}}/></div>}</div>
+                  <div style={{textAlign:"right",minWidth:48}}><div style={{fontSize:22,fontWeight:900,color,lineHeight:1}}>{mp!==null?`${mp}%`:"—"}</div>{r&&<div style={{fontSize:11,color:C.dim}}>{r.score}/{r.total}</div>}</div>
+                </div>);})}
+            </div>
+          </div>
+          <div style={{marginBottom:36}}>
+            <div style={{fontSize:12,fontWeight:800,letterSpacing:3,color:C.amber,textTransform:"uppercase",marginBottom:16}}>Mentor Feedback by Module</div>
+            {MODULES.map(m=>{const r=quizResults[m.id];if(!r||!r.feedback)return null;const color=r.pct>=80?C.green:r.pct>=67?C.amber:C.red;
+              return(<div key={m.id} style={{background:C.card,border:`1px solid ${C.cardBorder}`,borderRadius:8,padding:"18px 20px",marginBottom:12}}>
+                <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:10}}><span style={{fontSize:18}}>{m.icon}</span><span style={{fontSize:13,fontWeight:700,color:C.white,flex:1}}>{m.title}</span><span style={{fontSize:16,fontWeight:900,color}}>{r.pct}%</span></div>
+                <p style={{fontSize:13,color:C.text,lineHeight:1.7,margin:0,whiteSpace:"pre-wrap"}}>{r.feedback}</p>
+              </div>);})}
+          </div>
+          <div style={{background:C.card,border:`1px solid ${C.amber}`,borderRadius:12,padding:28,marginBottom:36}}>
+            <div style={{fontSize:12,fontWeight:800,letterSpacing:3,color:C.amber,textTransform:"uppercase",marginBottom:16}}>📌 Final Takeaway</div>
+            <p style={{fontSize:14,color:C.text,fontWeight:600,marginBottom:12}}>Every problem in a branch comes back to one of these three things:</p>
+            {["Too many people for the work","Too much inventory for the demand","Too much cost to deliver the product"].map((t,i)=>(<div key={i} style={{display:"flex",gap:10,marginBottom:8}}><span style={{color:C.amber}}>▸</span><span style={{fontSize:14,color:C.white}}>{t}</span></div>))}
+            <div style={{marginTop:16,padding:"14px 18px",background:C.amberGlow,borderLeft:`3px solid ${C.amber}`,borderRadius:"0 8px 8px 0"}}><p style={{fontSize:13,color:C.text,margin:0,lineHeight:1.7}}>Every solution requires both the AM and BM to do their part. The branch doesn't succeed because one person figured it out — it succeeds because both roles are aligned, communicating, and each doing their job without waiting for the other to go first.</p></div>
+          </div>
+          <div style={{marginBottom:36}}>
+            <div style={{fontSize:12,fontWeight:800,letterSpacing:3,color:C.amber,textTransform:"uppercase",marginBottom:8}}>📊 Suggested KPIs — AM & BM Together</div>
+            <p style={{fontSize:13,color:C.text,marginBottom:16,lineHeight:1.6}}>Based on your results, here are some suggested starting points for your AM and BM to track together. These are ideas — not requirements. Use what makes sense for your branch right now.</p>
+            {[
+              {icon:"💰",label:"Payroll",freq:"Quarterly",detail:"Review team workload fairness, training needs, and individual performance together. Is everyone carrying their weight? Is anyone carrying too much?"},
+              {icon:"📦",label:"Inventory — SLOB Review",freq:"Monthly",detail:"Review the slow-moving and obsolete inventory report together. What's sitting? What's the plan — return, transfer, promote, or write off?"},
+              {icon:"🚛",label:"Freight",freq:"Monthly",detail:"Review the freight line on the branch P&L together. Is the cost trending up? Are delivery decisions being made with margin in mind?"},
+              {icon:"🎯",label:"Budget & Forecast",freq:"Ongoing",detail:"Track forecast vs. actuals together. If you're off track, meet and build a pivot plan — don't wait until month end to react."},
+              {icon:"📈",label:"Top 10 Customers",freq:"Monthly",detail:"Review your branch top 10 together. Are the right accounts growing? Are there risks? Who's buying less and why?"},
+              {icon:"⚖️",label:"Entertainment & Costs",freq:"Monthly",detail:"Review entertainment spend on the P&L together. Is the spend going to decision-makers? Is it generating a return?"},
+            ].map((kpi,i)=>(
+              <div key={i} style={{background:C.card,border:`1px solid ${C.cardBorder}`,borderLeft:`3px solid ${C.amber}`,borderRadius:8,padding:"14px 16px",marginBottom:8,display:"flex",gap:12,alignItems:"flex-start"}}>
+                <span style={{fontSize:18,minWidth:24}}>{kpi.icon}</span>
+                <div style={{flex:1}}>
+                  <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:4}}>
+                    <span style={{fontSize:13,fontWeight:700,color:C.white}}>{kpi.label}</span>
+                    <span style={{fontSize:11,fontWeight:700,color:C.amber,background:C.amberGlow,padding:"2px 8px",borderRadius:10}}>{kpi.freq}</span>
+                  </div>
+                  <p style={{fontSize:13,color:C.text,margin:0,lineHeight:1.6}}>{kpi.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div style={{textAlign:"center",paddingBottom:20}}>
+            <button onClick={generatePDF} style={{background:C.amber,color:C.bg,border:"none",cursor:"pointer",fontSize:16,fontWeight:800,padding:"18px 48px",borderRadius:6,letterSpacing:1}}>⬇ DOWNLOAD SCORECARD AS PDF</button>
+            <p style={{fontSize:12,color:C.dim,marginTop:10}}>Saves as <strong style={{color:C.text}}>ICONIX-Profitable-Branch-Scorecard.pdf</strong> to your downloads folder.</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const renderModule=(mod)=>{
+    const isExpanded=expandedModules.has(mod.id);const isDone=completed[mod.id];
+    return(
+      <div key={mod.id} id={`module-${mod.id}`} style={{background:C.card,border:`1px solid ${isExpanded?C.amber:C.cardBorder}`,borderRadius:10,marginBottom:10,overflow:"hidden",transition:"border-color 0.2s"}}>
+        <div onClick={()=>toggleModule(mod.id)} style={{display:"flex",alignItems:"center",gap:14,padding:"16px 20px",cursor:"pointer",userSelect:"none"}}>
+          <div style={{fontSize:24,minWidth:32}}>{mod.icon}</div>
+          <div style={{flex:1}}><div style={{fontSize:10,fontWeight:700,letterSpacing:2,color:C.amber,textTransform:"uppercase",marginBottom:3}}>Module {mod.id}</div><div style={{fontSize:15,fontWeight:700,color:C.white}}>{mod.title}</div><div style={{fontSize:12,color:C.dim,marginTop:2}}>{mod.tagline}</div></div>
+          <div style={{display:"flex",alignItems:"center",gap:10}}>{isDone&&<span style={{color:C.green,fontSize:16}}>✓</span>}<span style={{color:C.dim,fontSize:18,transform:isExpanded?"rotate(90deg)":"none",transition:"transform 0.2s"}}>›</span></div>
+        </div>
+        {isExpanded&&(
+          <div style={{padding:"0 20px 24px",borderTop:`1px solid ${C.cardBorder}`,paddingTop:20}}>
+            {mod.sections.map((section,si)=>(
+              <div key={si} style={{marginBottom:24}}>
+                <RoleBadge role={section.role}/>
+                <div>
+                  {section.points.map((pt,pi)=>(<p key={pi} style={{fontSize:14,color:C.text,lineHeight:1.75,marginBottom:10}}><strong style={{color:C.white}}>{pt.bold}</strong>{pt.text}</p>))}
+                  {section.badHabits&&section.badHabits.length>0&&(
+                    <div style={{background:"rgba(231,76,60,0.06)",border:"1px solid rgba(231,76,60,0.25)",borderRadius:8,padding:"12px 16px",marginTop:10}}>
+                      <div style={{fontSize:11,fontWeight:700,color:C.red,letterSpacing:2,marginBottom:10,textTransform:"uppercase"}}>💡 Watch Out For</div>
+                      {section.badHabits.map((h,hi)=>(<div key={hi} style={{display:"flex",gap:8,marginBottom:7,fontSize:13,color:"#C0887A",lineHeight:1.5}}><span style={{color:C.red,marginTop:2}}>✗</span><span>{h}</span></div>))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+            <QuizBlock questions={mod.quiz} moduleId={mod.id} onPass={()=>setCompleted(prev=>({...prev,[mod.id]:true}))} onResult={(result)=>setQuizResults(prev=>({...prev,[mod.id]:result}))}/>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  return(
+    <div style={{fontFamily:"'Segoe UI',Arial,sans-serif",background:C.bg,color:C.white,minHeight:"100vh"}}>
+      <div style={{background:C.card,borderBottom:`3px solid ${C.amber}`,padding:"12px 24px",display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:10,position:"sticky",top:0,zIndex:100}}>
+        <div style={{fontWeight:900,fontSize:16,letterSpacing:1}}>ICONIX <span style={{color:C.amber}}>PROFITABLE BRANCH</span></div>
+        <div style={{display:"flex",alignItems:"center",gap:10,fontSize:12,color:C.dim,fontWeight:700}}>
+          <span>{doneMods}/{totalMods} MODULES</span>
+          <div style={{width:120,height:5,background:C.cardBorder,borderRadius:3,overflow:"hidden"}}><div style={{height:"100%",width:`${pct}%`,background:C.amber,borderRadius:3,transition:"width 0.4s"}}/></div>
+          <span style={{color:C.white}}>{pct}%</span>
+          {doneMods===totalMods&&(<button onClick={()=>setScreen("final")} style={{background:C.amber,color:C.bg,border:"none",cursor:"pointer",fontSize:11,fontWeight:800,padding:"6px 14px",borderRadius:4}}>VIEW SUMMARY →</button>)}
+        </div>
+      </div>
+      <div style={{maxWidth:760,margin:"0 auto",padding:"28px 16px 60px"}}>
+        <div style={{display:"flex",gap:10,marginBottom:24,flexWrap:"wrap"}}>
+          {[["👤",C.am,C.amSoft,"Account Manager"],["🧠",C.bm,C.bmSoft,"Branch Manager"],["🤝",C.green,"rgba(39,174,96,0.1)","Working Together"]].map(([icon,color,bg,label])=>(<div key={label} style={{display:"flex",alignItems:"center",gap:6,background:bg,border:`1px solid ${color}`,borderRadius:4,padding:"4px 10px"}}><span style={{fontSize:12}}>{icon}</span><span style={{fontSize:11,color,fontWeight:700,letterSpacing:1}}>{label}</span></div>))}
+        </div>
+        <div style={{marginBottom:8}}>
+          <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:14}}><div style={{height:1,flex:1,background:C.cardBorder}}/><div style={{fontSize:11,fontWeight:800,letterSpacing:3,color:C.amber,textTransform:"uppercase",whiteSpace:"nowrap"}}>Part 1 — The 3 Things That Kill or Create Profit</div><div style={{height:1,flex:1,background:C.cardBorder}}/></div>
+          {part1.map(renderModule)}
+        </div>
+        <div style={{marginTop:24}}>
+          <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:14}}><div style={{height:1,flex:1,background:C.cardBorder}}/><div style={{fontSize:11,fontWeight:800,letterSpacing:3,color:C.blue,textTransform:"uppercase",whiteSpace:"nowrap"}}>Part 2 — The 5 Things We Must Get Right</div><div style={{height:1,flex:1,background:C.cardBorder}}/></div>
+          {part2.map(renderModule)}
+        </div>
+        {doneMods===totalMods&&(<div style={{marginTop:32,textAlign:"center"}}><button onClick={()=>setScreen("final")} style={{background:C.amber,color:C.bg,border:"none",cursor:"pointer",fontSize:15,fontWeight:800,padding:"16px 40px",borderRadius:6}}>VIEW PROGRAM SUMMARY & FINAL TAKEAWAY →</button></div>)}
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
